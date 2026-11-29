@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>finxmods - SAS Ganjil Geografi Kelas XII</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0f172a;
+            --accent: #3b82f6;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --warning-bg: #fef9c3;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, var(--secondary) 0%, #1e3a8a 100%);
+            color: white;
+            padding: 1.25rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .brand {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .brand span {
+            color: #60a5fa;
+        }
+        .exam-badge {
+            background: rgba(255,255,255,0.15);
+            padding: 0.35rem 0.85rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem 4rem;
+        }
+        .info-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .info-card h1 {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+        .info-grid strong {
+            color: var(--text);
+        }
+        .section-title {
+            background: var(--secondary);
+            color: white;
+            padding: 0.85rem 1.25rem;
+            border-radius: 10px;
+            margin: 2rem 0 1.25rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .section-subtitle {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #cbd5e1;
+        }
+        .question-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+            transition: border-color 0.2s;
+        }
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        .q-num {
+            background: #eff6ff;
+            color: var(--primary);
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+        .q-type {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--muted);
+            background: #f1f5f9;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+        .q-text {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        .q-list {
+            margin: 0.5rem 0 1rem 1.5rem;
+            color: var(--text);
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .option-label:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+        .option-label input {
+            margin-top: 0.25rem;
+            accent-color: var(--primary);
+            width: 16px;
+            height: 16px;
+        }
+        .option-label.correct {
+            background: var(--success-bg);
+            border-color: var(--success);
+            color: #14532d;
+            font-weight: 600;
+        }
+        .option-label.wrong {
+            background: var(--danger-bg);
+            border-color: var(--danger);
+            color: #7f1d1d;
+        }
+        textarea.essay-input {
+            width: 100%;
+            min-height: 110px;
+            padding: 0.85rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            resize: vertical;
+            margin-top: 0.5rem;
+        }
+        textarea.essay-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+        .feedback-box {
+            display: none;
+            margin-top: 1rem;
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: #f1f5f9;
+            border-left: 4px solid var(--primary);
+        }
+        .feedback-box.show {
+            display: block;
+        }
+        .actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+        }
+        button {
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(37,99,235,0.3);
+        }
+        .btn-submit:hover {
+            background: var(--primary-dark);
+        }
+        .btn-reset {
+            background: white;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-reset:hover {
+            background: #f1f5f9;
+        }
+        #result-panel {
+            display: none;
+            background: var(--card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 2px solid var(--primary);
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        .score-circle {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #eff6ff;
+            border: 4px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem auto;
+        }
+        .score-num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+        .score-label {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 0.25rem;
+        }
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand">finx<span>mods</span></div>
+    <div class="exam-badge">SAS Ganjil 2026/2027 • Geografi XII</div>
+</header>
+
+<div class="container">
+    <div class="info-card">
+        <h1>Sumatif Akhir Semester (SAS) Ganjil - Geografi</h1>
+        <p style="color: var(--muted); font-size: 0.95rem;">SMA Negeri 1 Badegan • Tahun Pelajaran 2026–2027</p>
+        <div class="info-grid">
+            <div><strong>Kelas / Fase:</strong> XII / Fase F</div>
+            <div><strong>Jumlah Soal:</strong> 25 PG/PGK & 5 Uraian</div>
+            <div><strong>Penyusun:</strong> Eka Andriani, M.Pd.</div>
+        </div>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div id="result-panel">
+        <h2>Hasil Evaluasi Objektif (PG & PGK)</h2>
+        <div class="score-circle">
+            <div class="score-num" id="score-display">0</div>
+            <div class="score-label">Skor (0–100)</div>
+        </div>
+        <p id="score-detail" style="color: var(--muted); margin-bottom: 0.5rem;"></p>
+        <p style="font-size: 0.85rem; color: var(--primary);">Kunci jawaban dan pembahasan untuk seluruh soal (termasuk Uraian) telah ditampilkan di bawah masing-masing soal.</p>
+    </div>
+
+    <div class="actions">
+        <button type="button" class="btn-submit" onclick="gradeQuiz()">Selesai & Koreksi Jawaban</button>
+        <button type="button" class="btn-reset" onclick="resetQuiz()">Reset Jawaban</button>
+    </div>
+</div>
+
+<script>
+const questions = [
+    // PILIHAN GANDA (1-15)
+    {
+        id: 1, type: 'pg',
+        text: 'Perhatikan pernyataan berikut:<br>1) Wilayah dataran rendah aluvial yang subur.<br>2) Kawasan industri Jababeka di Cikarang.<br>3) Wilayah hutan hujan tropis di Kalimantan.<br>4) Kawasan pemukiman kumuh (slum area) di perkotaan.<br>Yang merupakan contoh <strong>wilayah formal</strong> (region homogen) ditunjukkan oleh nomor...',
+        options: ['A. 1 dan 2', 'B. 1 dan 3', 'C. 2 dan 4', 'D. 3 dan 4', 'E. 2 dan 3'],
+        answer: [1],
+        explanation: 'Wilayah formal dicirikan oleh keseragaman fisik/alamiah atau sosial yang statis, seperti dataran rendah aluvial (1) dan hutan hujan tropis (3).'
+    },
+    {
+        id: 2, type: 'pg',
+        text: 'Karakteristik utama yang membedakan wilayah fungsional (nodal region) dengan wilayah formal adalah...',
+        options: [
+            'A. Keseragaman jenis vegetasi penutup lahan',
+            'B. Adanya aktivitas interaksi dan arus pergerakan yang berpusat pada suatu simpul (nodus)',
+            'C. Tingkat kesamaan pendapatan penduduk yang homogen',
+            'D. Batas wilayah yang selalu kaku dan tidak pernah berubah',
+            'E. Ketiadaan ketergantungan dengan wilayah lain di sekitarnya'
+        ],
+        answer: [1],
+        explanation: 'Wilayah fungsional bersifat dinamis karena terbentuk dari interaksi antara titik pusat (nodus) dan daerah belakangnya (hinterland).'
+    },
+    {
+        id: 3, type: 'pg',
+        text: 'Pemerintah menetapkan wilayah Medan, Jakarta, Surabaya, dan Makassar sebagai pusat pembangunan utama di Indonesia karena...',
+        options: [
+            'A. Memiliki jumlah penduduk paling sedikit di luar Jawa',
+            'B. Menjadi simpul utama jaringan transportasi dan konsentrasi kegiatan ekonomi yang tinggi',
+            'C. Memiliki topografi yang datar tanpa hambatan fisik sama sekali',
+            'D. Merupakan daerah konservasi alam yang dilindungi ketat',
+            'E. Terisolasi dari pengaruh globalisasi luar'
+        ],
+        answer: [1],
+        explanation: 'Keempat kota tersebut berperan sebagai kutub pertumbuhan utama (Wilayah Pembangunan Utama A, B, C, dan D) karena aksesibilitas dan konsentrasi ekonominya.'
+    },
+    {
+        id: 4, type: 'pg',
+        text: 'Dalam analisis lokasi industri, teori yang menyatakan bahwa lokasi industri yang paling optimal adalah di tempat yang meminimalkan biaya transportasi bahan baku dan biaya distribusi hasil produksi disebut teori...',
+        options: [
+            'A. Teori Tempat Sentral (Christaller)',
+            'B. Teori Kutub Pertumbuhan (Perroux)',
+            'C. Teori Lokasi Industri (Alfred Weber)',
+            'D. Teori Gravitasi (Reilly)',
+            'E. Teori Potensi Penduduk'
+        ],
+        answer: [2],
+        explanation: 'Alfred Weber merumuskan teori lokasi industri (Least Cost Location) yang bertumpu pada minimasi biaya angkut bahan mentah dan barang jadi.'
+    },
+    {
+        id: 5, type: 'pg',
+        text: 'Perhatikan unsur-unsur tata ruang berikut:<br>1) Arahan alokasi ruang untuk kawasan lindung dan budi daya.<br>2) Pola prasarana jaringan transportasi wilayah.<br>3) Penetapan kawasan rawan bencana untuk mitigasi.<br>Pernyataan di atas merupakan komponen penting dalam penyusunan...',
+        options: [
+            'A. Rencana Tata Ruang Wilayah (RTRW) yang berkelanjutan',
+            'B. Peta administrasi tingkat desa',
+            'C. Masterplan tata kota kuno',
+            'D. Indeks kebahagiaan masyarakat',
+            'E. Neraca perdagangan internasional'
+        ],
+        answer: [0],
+        explanation: 'RTRW mengatur struktur ruang dan pola ruang (kawasan lindung & budi daya) demi pembangunan berkelanjutan dan mitigasi bencana.'
+    },
+    {
+        id: 6, type: 'pg',
+        text: 'Faktor pendorong utama terjadinya interaksi antarwilayah menurut Edward Ullman didasari oleh tiga kondisi utama, yaitu...',
+        options: [
+            'A. Isolasi wilayah, kesamaan komoditas, dan hambatan jarak',
+            'B. Wilayah yang saling melengkapi (regional complementarity), kesempatan intervensi (intervening opportunity), dan kemudahan transfer (transferability)',
+            'C. Kepadatan penduduk yang sama, iklim yang seragam, dan budaya homogen',
+            'D. Kebijakan proteksionisme ekonomi dan militer',
+            'E. Jarak mutlak yang sangat jauh dan biaya angkut yang gratis'
+        ],
+        answer: [1],
+        explanation: 'Tiga faktor interaksi keruangan Edward Ullman adalah Regional Complementarity, Intervening Opportunity, dan Spatial Transferability.'
+    },
+    {
+        id: 7, type: 'pg',
+        text: 'Dampak positif interaksi desa-kota bagi wilayah perdesaan di bidang sosial adalah...',
+        options: [
+            'A. Masuknya gaya hidup konsumtif tanpa filter',
+            'B. Berkurangnya tenaga kerja usia produktif di sektor pertanian',
+            'C. Meningkatnya tingkat pendidikan dan pengetahuan masyarakat desa berkat arus informasi',
+            'D. Alih fungsi lahan pertanian subur menjadi kawasan industri',
+            'E. Pencemaran lingkungan di aliran sungai desa'
+        ],
+        answer: [2],
+        explanation: 'Interaksi desa-kota mempercepat difusi inovasi, informasi, dan akses pendidikan bagi warga desa.'
+    },
+    {
+        id: 8, type: 'pg',
+        text: 'Desa yang penduduknya sudah mampu memanfaatkan potensi sumber daya secara optimal, administrasi modern, ketergantungan keluar mulai berkurang, dan berciri mandiri diklasifikasikan sebagai...',
+        options: [
+            'A. Desa tradisional',
+            'B. Desa swadaya',
+            'C. Desa swakarya',
+            'D. Desa swasembada',
+            'E. Desa tertinggal'
+        ],
+        answer: [3],
+        explanation: 'Desa swasembada merupakan tahap perkembangan desa tertinggi yang telah maju secara ekonomi, kelembagaan, dan infrastruktur.'
+    },
+    {
+        id: 9, type: 'pg',
+        text: 'Pola permukiman penduduk di perdesaan yang umumnya mengelompok atau memusat di sekitar fasilitas tertentu seperti sumber air, tanah subur, atau pusat desa disebut pola...',
+        options: [
+            'A. Linier / memanjang',
+            'B. Mengelompok (nucleated settlement)',
+            'C. Tersebar (dispersed settlement)',
+            'D. Melingkar (circular settlement)',
+            'E. Radial'
+        ],
+        answer: [1],
+        explanation: 'Pola permukiman mengelompok (nucleated) umum terbentuk di wilayah dataran subur atau dekat titik sumber daya vital.'
+    },
+    {
+        id: 10, type: 'pg',
+        text: 'Menurut Teori Konsentris oleh Ernest W. Burgess, zona daerah pusat kegiatan bisnis (Central Business District / CBD) terletak pada zona nomor...',
+        options: ['A. I', 'B. II', 'C. III', 'D. IV', 'E. V'],
+        answer: [0],
+        explanation: 'Dalam model konsentris Burgess, Zona I adalah pusat kegiatan kota (CBD), diikuti zona peralihan (II), permukiman pekerja (III), permukiman kelas menengah (IV), dan penglaju (V).'
+    },
+    {
+        id: 11, type: 'pg',
+        text: 'Model struktur keruangan kota yang menyatakan bahwa pertumbuhan kota tidak hanya berpusat pada satu titik CBD melainkan muncul beberapa inti pertumbuhan baru (seperti pelabuhan, universitas, kompleks industri) adalah teori...',
+        options: [
+            'A. Teori Konsentris',
+            'B. Teori Sektoral',
+            'C. Teori Inti Ganda (Multiple Nuclei Theory)',
+            'D. Teori Tempat Sentral',
+            'E. Teori Gravitasi'
+        ],
+        answer: [2],
+        explanation: 'Teori Inti Ganda dikemukakan oleh Chauncy Harris dan Edward Ullman (1945).'
+    },
+    {
+        id: 12, type: 'pg',
+        text: 'Revolusi Industri 4.0 ditandai dengan ciri utama berupa...',
+        options: [
+            'A. Penggunaan tenaga uap dan mesin mekanik sederhana',
+            'B. Penggunaan tenaga listrik secara masif dalam lini produksi massal',
+            'C. Digitalisasi, otomatisasi, kecerdasan buatan (AI), dan Internet of Things (IoT)',
+            'D. Penggunaan bahan bakar fosil murni secara manual',
+            'E. Kembali ke sistem pertanian tradisional tanpa teknologi'
+        ],
+        answer: [2],
+        explanation: 'Revolusi Industri 4.0 mengintegrasikan sistem fisik dan digital melalui AI, IoT, big data, dan otomatisasi cerdas.'
+    },
+    {
+        id: 13, type: 'pg',
+        text: 'Dampak negatif perkembangan Revolusi Industri terhadap struktur ketenagakerjaan global adalah...',
+        options: [
+            'A. Terbukanya lapangan kerja baru di bidang digital',
+            'B. Terjadinya penggeseran tenaga kerja manusia oleh mesin otomatis (displacement of labor) di sektor konvensional',
+            'C. Menurunnya tingkat produktivitas pekerja',
+            'D. Hilangnya kebutuhan akan keterampilan teknologi',
+            'E. Penutupan seluruh pabrik di dunia'
+        ],
+        answer: [1],
+        explanation: 'Otomatisasi menggantikan pekerjaan rutin/manual sehingga menimbulkan risiko pengangguran struktural bagi pekerja yang belum beradaptasi.'
+    },
+    {
+        id: 14, type: 'pg',
+        text: 'Indeks kebahagiaan suatu wilayah diukur berdasarkan dimensi indikator subjektif yang meliputi...',
+        options: [
+            'A. Pendapatan per kapita semata tanpa melihat lingkungan',
+            'B. Kepuasan hidup (life satisfaction), perasaan (afeksi), dan makna hidup (eudaimonia)',
+            'C. Jumlah kendaraan bermotor dan luas jalan tol',
+            'D. Banyaknya pusat perbelanjaan modern di kota besar',
+            'E. Tingkat ekspor komoditas mentah luar negeri'
+        ],
+        answer: [1],
+        explanation: 'BPS mengukur Indeks Kebahagiaan melalui tiga dimensi utama: Kepuasan Hidup, Perasaan (Afeksi), dan Makna Hidup (Eudaimonia).'
+    },
+    {
+        id: 15, type: 'pg',
+        text: 'Konsep geopolitik Indonesia yang memandang wilayah nusantara sebagai satu kesatuan politik, ekonomi, sosial budaya, dan pertahanan keamanan secara utuh dikenal dengan...',
+        options: [
+            'A. Wawasan Nusantara',
+            'B. Ketahanan Nasional',
+            'C. Politik Luar Negeri Bebas Aktif',
+            'D. Archipelago Principle',
+            'E. Regionalisme Asia Tenggara'
+        ],
+        answer: [0],
+        explanation: 'Wawasan Nusantara merupakan cara pandang bangsa Indonesia terhadap diri dan lingkungannya berdasarkan Pancasila dan UUD 1945.'
+    },
+
+    // PILIHAN GANDA KOMPLEKS (16-25)
+    {
+        id: 16, type: 'pgk',
+        text: 'Manakah dari pernyataan berikut yang termasuk ke dalam contoh <strong>wilayah fungsional</strong>? <em>(Pilih dua jawaban benar)</em>',
+        options: [
+            'A. Kawasan pegunungan karst Gunung Sewu.',
+            'B. Wilayah Jabodetabek (Jakarta, Bogor, Depok, Tangerang, Bekasi) yang terintegrasi arus komuter.',
+            'C. Wilayah pelayanan jaringan listrik PLN Area Surakarta.',
+            'D. Hutan mangrove di pesisir pantai timur Sumatra.',
+            'E. Dataran tinggi Dieng dengan tanaman kentangnya.'
+        ],
+        answer: [1, 2],
+        explanation: 'Jabodetabek dan wilayah layanan utilitas PLN memiliki titik pusat pelayanan (nodus) dan jaringan interaksi aktif.'
+    },
+    {
+        id: 17, type: 'pgk',
+        text: 'Faktor-faktor pendukung yang memicu suatu wilayah tumbuh menjadi <strong>pusat pertumbuhan</strong> antara lain: <em>(Pilih dua jawaban benar)</em>',
+        options: [
+            'A. Topografi yang sangat terjal dan sulit dijangkau',
+            'B. Ketersediaan infrastruktur transportasi dan komunikasi yang memadai',
+            'C. Sumber daya alam yang melimpah dan didukung SDM berkualitas',
+            'D. Isolasi geografis yang tinggi dari daerah lain',
+            'E. Kebijakan desentralisasi tanpa perencanaan tata ruang'
+        ],
+        answer: [1, 2],
+        explanation: 'Aksesibilitas infrastruktur serta potensi SDA dan kualitas SDM merupakan pendorong utama munculnya pusat pertumbuhan.'
+    },
+    {
+        id: 18, type: 'pgk',
+        text: 'Dalam merumuskan tata ruang wilayah yang berkelanjutan, arahan penggunaan lahan harus memperhatikan prinsip ekologis, di antaranya: <em>(Pilih dua jawaban benar)</em>',
+        options: [
+            'A. Mengonversi seluruh hutan lindung menjadi area permukiman padat',
+            'B. Mempertahankan proporsi kawasan lindung/RTH untuk menjaga fungsi hidrologis',
+            'C. Menata kawasan budi daya sesuai dengan daya dukung dan daya tampung lingkungan',
+            'D. Membangun pabrik kimia di tengah kawasan cagar alam',
+            'E. Mengabaikan kajian dampak lingkungan demi investasi cepat'
+        ],
+        answer: [1, 2],
+        explanation: 'Tata ruang berkelanjutan mensyaratkan keseimbangan fungsi lindung-budi daya serta kepatuhan pada daya dukung lingkungan.'
+    },
+    {
+        id: 19, type: 'pgk',
+        text: 'Interaksi antarwilayah dapat menimbulkan berbagai dampak negatif secara fisik maupun sosial bagi wilayah yang berinteraksi. Dampak tersebut meliputi: <em>(Pilih dua jawaban benar)</em>',
+        options: [
+            'A. Alih fungsi lahan pertanian produktif di pinggiran kota (suburbanisasi)',
+            'B. Peningkatan pemerataan pendapatan secara instan di seluruh pelosok desa',
+            'C. Munculnya permukiman kumuh (slum areas) akibat urbanisasi tidak terkendali',
+            'D. Hilangnya masalah kemacetan di jalur penghubung desa-kota',
+            'E. Meningkatnya keasrian hutan kota secara alami'
+        ],
+        answer: [0, 2],
+        explanation: 'Urbanisasi berlebih memicu alih fungsi lahan subur di pinggiran kota dan tumbuhnya kawasan permukiman kumuh.'
+    },
+    {
+        id: 20, type: 'pgk',
+        text: 'Potensi fisik desa yang dapat dioptimalkan sebagai modal pembangunan wilayah perdesaan meliputi: <em>(Pilih dua jawaban benar)</em>',
+        options: [
+            'A. Ketersediaan lahan pertanian dan sumber daya air yang melimpah',
+            'B. Jaringan bursa efek internasional yang terpusat di balai desa',
+            'C. Kondisi topografi dan iklim yang mendukung sektor agraris atau ekowisata',
+            'D. Infrastruktur industri berat berbasis petrokimia skala global',
+            'E. Keberadaan gedung pencakar langit pusat keuangan'
+        ],
+        answer: [0, 2],
+        explanation: 'Potensi fisik desa mencakup tanah, air, iklim, topografi, serta flora/fauna setempat.'
+    },
+    {
+        id: 21, type: 'pgk',
+        text: 'Karakteristik pola permukiman di wilayah perdesaan dipengaruhi oleh berbagai faktor fisik dan sosial. Faktor-faktor tersebut di antaranya: <em>(Pilih dua jawaban benar)</em>',
+        options: [
+            'A. Ketersediaan sumber air bersih dan kesuburan tanah',
+            'B. Keberadaan gedung perkantoran bertingkat tinggi',
+            'C. Kondisi relief / topografi permukaan bumi (dataran vs pegunungan)',
+            'D. Sistem transportasi massal bawah tanah (subway)',
+            'E. Tingkat harga saham perusahaan multinasional'
+        ],
+        answer: [0, 2],
+        explanation: 'Pola permukiman desa sangat dipengaruhi kondisi geografis seperti sumber air, kesuburan tanah, dan bentuk muka bumi.'
+    },
+    {
+        id: 22, type: 'pgk',
+        text: 'Berdasarkan tahap perkembangannya, ciri-ciri <strong>desa swadaya</strong> antara lain: <em>(Pilih dua jawaban benar)</em>',
+        options: [
+            'A. Ketergantungan yang tinggi terhadap alam dan adat istiadat leluhur',
+            'B. Sarana dan prasarana transportasi sudah sangat maju dan modern',
+            'C. Tingkat pendidikan dan produktivitas penduduk relatif masih rendah',
+            'D. Hubungan antarmasyarakat bersifat sekular dan individualis',
+            'E. Sektor industri dan jasa mendominasi perekonomian desa'
+        ],
+        answer: [0, 2],
+        explanation: 'Desa swadaya masih bersifat tradisional, terikat kuat pada adat istiadat, dan produktivitasnya cenderung rendah.'
+    },
+    {
+        id: 23, type: 'pgk',
+        text: 'Model klasik struktur keruangan dan penggunaan lahan kota yang dikemukakan para ahli meliputi: <em>(Pilih dua jawaban benar)</em>',
+        options: [
+            'A. Teori Tempat Sentral oleh Walter Christaller',
+            'B. Teori Konsentris oleh Ernest W. Burgess',
+            'C. Teori Sektoral oleh Homer Hoyt',
+            'D. Teori Gravitasi oleh William J. Reilly',
+            'E. Teori Kutub Pertumbuhan oleh Francois Perroux'
+        ],
+        answer: [1, 2],
+        explanation: 'Tiga model struktur keruangan kota utama adalah Teori Konsentris (Burgess), Teori Sektoral (Hoyt), dan Teori Inti Ganda (Harris-Ullman).'
+    },
+    {
+        id: 24, type: 'pgk',
+        text: 'Revolusi industri membawa perubahan besar dalam struktur ketenagakerjaan global. Transformasi ini menuntut pekerja memiliki kompetensi baru, seperti: <em>(Pilih dua jawaban benar)</em>',
+        options: [
+            'A. Keterampilan literasi digital dan pemanfaatan teknologi cerdas',
+            'B. Keterampilan fisik murni tanpa membutuhkan pemikiran analitis',
+            'C. Kemampuan berpikir kritis, kreatif, dan adaptabilitas tinggi',
+            'D. Penolakan total terhadap segala bentuk inovasi teknologi',
+            'E. Kemampuan bekerja tanpa interaksi atau kolaborasi lintas bidang'
+        ],
+        answer: [0, 2],
+        explanation: 'Era industri modern menuntut literasi digital, kreativitas, pemecahan masalah kompleks, dan adaptabilitas.'
+    },
+    {
+        id: 25, type: 'pgk',
+        text: 'Bentuk kerja sama internasional yang dijalankan oleh Indonesia menganut paradigma positif yang bertujuan untuk: <em>(Pilih dua jawaban benar)</em>',
+        options: [
+            'A. Meningkatkan kesejahteraan rakyat dan pertumbuhan ekonomi nasional',
+            'B. Mendominasi kedaulatan negara tetangga secara militer',
+            'C. Menjaga perdamaian dunia dan stabilitas kawasan regional',
+            'D. Menutup diri dari segala bentuk interaksi global (isolasionisme)',
+            'E. Menghapus identitas budaya bangsa demi homogenitas global'
+        ],
+        answer: [0, 2],
+        explanation: 'Kerja sama luar negeri Indonesia berlandaskan prinsip bebas aktif untuk kesejahteraan nasional dan perdamaian dunia.'
+    }
+];
+
+const essays = [
+    {
+        id: 1,
+        text: 'Jelaskan perbedaan mendasar antara <strong>wilayah formal</strong> (region homogen) dan <strong>wilayah fungsional</strong> (region nodal), serta berikan masing-masing 2 contoh nyata di Indonesia!',
+        rubric: '<strong>Kunci Jawaban:</strong><br>• <strong>Wilayah formal</strong> dicirikan oleh keseragaman/homogenitas karakteristik tertentu (fisik maupun sosial) dan bersifat relatif statis. Contoh: Kawasan karst Gunung Sewu, dataran rendah pertanian pantai utara Jawa.<br>• <strong>Wilayah fungsional</strong> dicirikan oleh interaksi/arus pergerakan aktif yang berpusat pada suatu simpul (nodus) dengan daerah belakangnya (hinterland). Contoh: Kawasan metropolitan Jabodetabek, wilayah layanan distribusi logistik pelabuhan Tanjung Perak.'
+    },
+    {
+        id: 2,
+        text: 'Analisislah mengapa penetapan suatu wilayah sebagai <strong>pusat pertumbuhan</strong> dapat memicu efek penyebaran (<em>spread effect</em>) bagi wilayah-wilayah di sekitarnya!',
+        rubric: '<strong>Kunci Jawaban:</strong><br>Pusat pertumbuhan memiliki konsentrasi kegiatan ekonomi, industri, dan fasilitas publik yang tinggi. Pertumbuhan pesat di pusat ini menciptakan ekspansi pasar, peningkatan permintaan bahan baku/tenaga kerja dari daerah sekitar (hinterland), serta pembangunan jaringan transportasi penghubung. Hal ini menularkan kemajuan ekonomi dan meningkatkan pendapatan masyarakat di wilayah sekitarnya (<em>spread effect</em>).'
+    },
+    {
+        id: 3,
+        text: 'Dalam perencanaan tata ruang wilayah, konsep pembangunan berkelanjutan sangat ditekankan. Jelaskan bagaimana keseimbangan antara kawasan lindung dan kawasan budi daya harus dijaga demi kelangsungan generasi masa depan!',
+        rubric: '<strong>Kunci Jawaban:</strong><br>Kawasan lindung (hutan konservasi, daerah resapan air, sempadan sungai) berfungsi menjaga sistem penyangga kehidupan, tata air, keanekaragaman hayati, dan mencegah bencana. Sementara itu, kawasan budi daya memenuhi kebutuhan ekonomi dan permukiman. Pemanfaatan kawasan budi daya tidak boleh melampaui daya dukung dan daya tampung lingkungan agar fungsi ekologis tetap lestari bagi generasi mendatang.'
+    },
+    {
+        id: 4,
+        text: 'Jelaskan faktor-faktor pendorong (<em>push factors</em>) dari desa dan faktor penarik (<em>pull factors</em>) dari kota yang menyebabkan terjadinya arus urbanisasi!',
+        rubric: '<strong>Kunci Jawaban:</strong><br>• <strong>Faktor pendorong (desa):</strong> Sempitnya lapangan kerja di luar sektor pertanian, menyusutnya lahan garapan, upah kerja rendah, serta terbatasnya fasilitas pendidikan, kesehatan, dan hiburan.<br>• <strong>Faktor penarik (kota):</strong> Anggapan tersedianya lapangan kerja beragam dengan upah lebih tinggi, kelengkapan sarana pendidikan dan kesehatan, serta daya tarik gaya hidup modern.'
+    },
+    {
+        id: 5,
+        text: 'Bagaimana pengaruh perkembangan <strong>Revolusi Industri 4.0 hingga Society 5.0</strong> terhadap pergeseran struktur ketenagakerjaan dan implikasinya terhadap pencapaian <strong>indeks kebahagiaan</strong> masyarakat suatu wilayah?',
+        rubric: '<strong>Kunci Jawaban:</strong><br>Revolusi Industri 4.0 menggeser kebutuhan tenaga kerja dari pekerjaan manual rutin ke pekerjaan berbasis digital, analitis, dan kreatif. Pekerja yang tidak beradaptasi rentan terkena pengangguran struktural. Melalui pendekatan <em>Society 5.0</em> yang berpusat pada manusia, integrasi teknologi diarahkan untuk mempermudah layanan publik, meningkatkan efisiensi kerja, dan menciptakan keseimbangan hidup (<em>work-life balance</em>), sehingga meningkatkan kepuasan hidup dan indeks kebahagiaan masyarakat.'
+    }
+];
+
+function renderQuiz() {
+    const container = document.getElementById('quiz-container');
+    let html = '';
+
+    // Section PG
+    html += `<div class="section-title"><span>A. Pilihan Ganda (Nomor 1–15)</span><span class="section-subtitle">Pilih 1 jawaban paling tepat</span></div>`;
+    questions.filter(q => q.type === 'pg').forEach(q => {
+        html += renderQuestionCard(q);
+    });
+
+    // Section PGK
+    html += `<div class="section-title"><span>B. Pilihan Ganda Kompleks (Nomor 16–25)</span><span class="section-subtitle">Pilih 2 jawaban benar</span></div>`;
+    questions.filter(q => q.type === 'pgk').forEach(q => {
+        html += renderQuestionCard(q);
+    });
+
+    // Section Uraian
+    html += `<div class="section-title"><span>C. Soal Uraian (Nomor 1–5)</span><span class="section-subtitle">Jawablah dengan jelas dan analitis</span></div>`;
+    essays.forEach(e => {
+        html += `
+        <div class="question-card" id="essay-card-${e.id}">
+            <div class="question-header">
+                <span class="q-num">Uraian No. ${e.id}</span>
+                <span class="q-type">Esai / Uraian</span>
+            </div>
+            <div class="q-text">${e.text}</div>
+            <textarea class="essay-input" id="essay-ans-${e.id}" placeholder="Ketik jawaban uraian Anda di sini..."></textarea>
+            <div class="feedback-box" id="essay-fb-${e.id}">${e.rubric}</div>
+        </div>`;
+    });
+
+    container.innerHTML = html;
+}
+
+function renderQuestionCard(q) {
+    const inputType = q.type === 'pg' ? 'radio' : 'checkbox';
+    const typeLabel = q.type === 'pg' ? 'Pilihan Ganda' : 'PG Kompleks (2 Jawaban)';
+    let optsHtml = '';
+    q.options.forEach((opt, idx) => {
+        optsHtml += `
+        <label class="option-label" id="lbl-${q.id}-${idx}">
+            <input type="${inputType}" name="q-${q.id}" value="${idx}">
+            <span>${opt}</span>
+        </label>`;
+    });
+
+    return `
+    <div class="question-card" id="card-${q.id}">
+        <div class="question-header">
+            <span class="q-num">Soal No. ${q.id}</span>
+            <span class="q-type">${typeLabel}</span>
+        </div>
+        <div class="q-text">${q.text}</div>
+        <div class="options">${optsHtml}</div>
+        <div class="feedback-box" id="fb-${q.id}">
+            <strong>Pembahasan:</strong> ${q.explanation}
+        </div>
+    </div>`;
+}
+
+function gradeQuiz() {
+    let totalPoints = 0;
+    const maxPoints = questions.length;
+
+    questions.forEach(q => {
+        const inputs = document.querySelectorAll(`input[name="q-${q.id}"]`);
+        const selected = [];
+        inputs.forEach((inp, idx) => {
+            const lbl = document.getElementById(`lbl-${q.id}-${idx}`);
+            lbl.classList.remove('correct', 'wrong');
+            if (inp.checked) selected.push(idx);
+        });
+
+        // Highlight correct answers
+        q.answer.forEach(ansIdx => {
+            document.getElementById(`lbl-${q.id}-${ansIdx}`).classList.add('correct');
+        });
+
+        // Highlight wrong user selections
+        selected.forEach(selIdx => {
+            if (!q.answer.includes(selIdx)) {
+                document.getElementById(`lbl-${q.id}-${selIdx}`).classList.add('wrong');
+            }
+        });
+
+        // Calculate score (exact match for PG, proportional for PGK)
+        if (q.type === 'pg') {
+            if (selected.length === 1 && selected[0] === q.answer[0]) {
+                totalPoints += 1;
+            }
+        } else {
+            let correctCount = 0;
+            let wrongCount = 0;
+            selected.forEach(s => {
+                if (q.answer.includes(s)) correctCount++;
+                else wrongCount++;
+            });
+            if (wrongCount === 0 && correctCount === q.answer.length) {
+                totalPoints += 1;
+            } else if (wrongCount === 0 && correctCount > 0) {
+                totalPoints += 0.5;
+            }
+        }
+
+        document.getElementById(`fb-${q.id}`).classList.add('show');
+    });
+
+    essays.forEach(e => {
+        document.getElementById(`essay-fb-${e.id}`).classList.add('show');
+    });
+
+    const finalScore = Math.round((totalPoints / maxPoints) * 100);
+    document.getElementById('score-display').textContent = finalScore;
+    document.getElementById('score-detail').textContent = `Poin Objektif: ${totalPoints} dari ${maxPoints} soal (PG & PGK)`;
+    const resultPanel = document.getElementById('result-panel');
+    resultPanel.style.display = 'block';
+    resultPanel.scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetQuiz() {
+    document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => el.checked = false);
+    document.querySelectorAll('textarea').forEach(el => el.value = '');
+    document.querySelectorAll('.option-label').forEach(el => el.classList.remove('correct', 'wrong'));
+    document.querySelectorAll('.feedback-box').forEach(el => el.classList.remove('show'));
+    document.getElementById('result-panel').style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
